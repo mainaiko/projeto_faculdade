@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block titulo %}{% if categoria_atual %}{{ categoria_atual.nome }} · {% endif %}{{ ARTISTA_NOME }}{% endblock %}
+
+{% block conteudo %}
+{% if categorias %}
+<nav class="filtro" aria-label="Filtrar por categoria">
+    <a href="{% url 'galeria:lista' %}" class="filtro__item{% if not categoria_atual %} ativo{% endif %}">Todas</a>
+    {% for categoria in categorias %}
+    <a href="?categoria={{ categoria.slug }}"
+       class="filtro__item{% if categoria == categoria_atual %} ativo{% endif %}">{{ categoria.nome }}</a>
+    {% endfor %}
+</nav>
+{% endif %}
+
+{% if obras %}
+<section class="grid">
+    {% for obra in obras %}
+    <a href="{{ obra.get_absolute_url }}" class="card">
+        <div class="card__imagem">
+            <img src="{{ obra.imagem.url }}" alt="{{ obra.titulo }}" loading="lazy">
+        </div>
+        <div class="card__info">
+            <h2 class="card__titulo">{{ obra.titulo }}</h2>
+            <span class="card__meta">{{ obra.categoria.nome }} · {{ obra.data_criacao|date:"Y" }}</span>
+        </div>
+    </a>
+    {% endfor %}
+</section>
+{% else %}
+<p class="vazio">Nenhuma obra publicada ainda.</p>
+{% endif %}
+{% endblock %}

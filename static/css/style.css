@@ -1,0 +1,256 @@
+/* ==========================================================
+   Portfólio Digital de Artes — tema monocromático minimalista
+   ========================================================== */
+
+:root {
+    --preto: #000;
+    --branco: #fff;
+    --cinza: #6b6b6b;
+    --linha: #e5e5e5;
+    --fonte: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+    --largura: 1280px;
+    --espaco: clamp(1rem, 3vw, 2.5rem);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--fonte);
+    color: var(--preto);
+    background: var(--branco);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho {
+    padding: calc(var(--espaco) * 1.5) var(--espaco) var(--espaco);
+    text-align: center;
+    border-bottom: 1px solid var(--preto);
+}
+
+.cabecalho__nome {
+    font-size: clamp(1.75rem, 5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.cabecalho__bio {
+    max-width: 40rem;
+    margin: 0.75rem auto 0;
+    color: var(--cinza);
+    font-size: 0.95rem;
+}
+
+/* ---------- Conteúdo ---------- */
+.conteudo {
+    flex: 1;
+    width: 100%;
+    max-width: var(--largura);
+    margin: 0 auto;
+    padding: var(--espaco);
+}
+
+/* ---------- Filtro de categorias ---------- */
+.filtro {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: var(--espaco);
+}
+
+.filtro__item {
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--preto);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.filtro__item:hover,
+.filtro__item.ativo {
+    background: var(--preto);
+    color: var(--branco);
+}
+
+/* ---------- Grid da galeria ---------- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--espaco);
+}
+
+.card {
+    text-decoration: none;
+}
+
+.card__imagem {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #f2f2f2;
+}
+
+.card__imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter 0.4s, transform 0.4s;
+}
+
+.card:hover .card__imagem img,
+.card:focus-visible .card__imagem img {
+    filter: grayscale(0%);
+    transform: scale(1.03);
+}
+
+.card__info {
+    padding-top: 0.75rem;
+}
+
+.card__titulo {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.card__meta {
+    font-size: 0.75rem;
+    color: var(--cinza);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.vazio {
+    text-align: center;
+    color: var(--cinza);
+    padding: 4rem 0;
+}
+
+/* ---------- Detalhe da obra ---------- */
+.voltar {
+    display: inline-block;
+    margin-bottom: var(--espaco);
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--preto);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.voltar:hover {
+    background: var(--preto);
+    color: var(--branco);
+}
+
+.detalhe {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espaco);
+}
+
+.detalhe__imagem {
+    margin: 0;
+    background: #f2f2f2;
+    display: flex;
+    justify-content: center;
+}
+
+.detalhe__imagem img {
+    max-height: 85vh;
+    width: auto;
+    object-fit: contain;
+}
+
+.detalhe__titulo {
+    margin: 0 0 1rem;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    line-height: 1.2;
+}
+
+.detalhe__meta {
+    display: flex;
+    gap: 2rem;
+    margin: 0 0 1.5rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--preto);
+    border-bottom: 1px solid var(--linha);
+}
+
+.detalhe__meta dt {
+    font-size: 0.7rem;
+    color: var(--cinza);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.detalhe__meta dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+.detalhe__descricao {
+    color: #222;
+}
+
+@media (min-width: 900px) {
+    .detalhe {
+        grid-template-columns: 2fr 1fr;
+        align-items: start;
+    }
+
+    .detalhe__info {
+        position: sticky;
+        top: var(--espaco);
+    }
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.5rem var(--espaco);
+    background: var(--preto);
+    color: var(--branco);
+    font-size: 0.8rem;
+}
+
+.rodape p {
+    margin: 0;
+}
+
+.rodape__admin {
+    color: var(--cinza);
+    text-decoration: none;
+}
+
+.rodape__admin:hover {
+    color: var(--branco);
+}

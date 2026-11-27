@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ obra.titulo }} · {{ ARTISTA_NOME }}{% endblock %}
+
+{% block conteudo %}
+<a href="{% url 'galeria:lista' %}" class="voltar">&larr; Voltar para a galeria</a>
+
+<article class="detalhe">
+    <figure class="detalhe__imagem">
+        <a href="{{ obra.imagem.url }}" target="_blank" rel="noopener" title="Abrir imagem em tamanho original">
+            <img src="{{ obra.imagem.url }}" alt="{{ obra.titulo }}">
+        </a>
+    </figure>
+
+    <div class="detalhe__info">
+        <h1 class="detalhe__titulo">{{ obra.titulo }}</h1>
+        <dl class="detalhe__meta">
+            <div>
+                <dt>Categoria</dt>
+                <dd><a href="{% url 'galeria:lista' %}?categoria={{ obra.categoria.slug }}">{{ obra.categoria.nome }}</a></dd>
+            </div>
+            <div>
+                <dt>Data</dt>
+                <dd>{{ obra.data_criacao|date:"d/m/Y" }}</dd>
+            </div>
+        </dl>
+        {% if obra.descricao %}
+        <div class="detalhe__descricao">{{ obra.descricao|linebreaks }}</div>
+        {% endif %}
+    </div>
+</article>
+{% endblock %}

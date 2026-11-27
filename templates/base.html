@@ -1,0 +1,25 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ ARTISTA_BIO }}">
+    <title>{% block titulo %}{{ ARTISTA_NOME }}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="cabecalho">
+        <a href="{% url 'galeria:lista' %}" class="cabecalho__nome">{{ ARTISTA_NOME }}</a>
+        <p class="cabecalho__bio">{{ ARTISTA_BIO }}</p>
+    </header>
+
+    <main class="conteudo">
+        {% block conteudo %}{% endblock %}
+    </main>
+
+    <footer class="rodape">
+        <p>&copy; {% now "Y" %} {{ ARTISTA_NOME }} &middot; Portfólio digital</p>
+        <a href="{% url 'admin:index' %}" class="rodape__admin">painel</a>
+    </footer>
+</body>
+</html>
